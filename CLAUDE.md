@@ -16,6 +16,8 @@ Règles
 - Cardif : pas d'API branchée. Le nom reste caché aux clients sans mentions légales. Jamais de RIB, revenus ou pièce d'identité.
 - Lien « Espace garage » : caché aux visiteurs (`es-l`). Ne jamais mettre un mot de passe dans le code : sur GitHub Pages, tout est public.
 - E85 : seul un boîtier homologué permet de changer la carte grise. Garder l'avertissement.
+- E85 : boîtier posé en partenariat avec eFlexFuel (confirmé par l'utilisateur). Ne pas reprendre leurs slogans, chiffres ou photos sans leur accord.
+- Carte grise (`CG`) et pièces de crédit (`CREDIT`) dans `site.js` : recopiées des feuilles du garage. Ne rien changer sans une nouvelle feuille.
 - « Retour » ramène à la page précédente, tout en haut.
 - Texte simple. Contrôler en 1440 et 390 px de large.
 
