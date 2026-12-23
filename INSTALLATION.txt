@@ -9,13 +9,15 @@ Il faut un hébergement avec PHP 8.1 ou plus, et les extensions SQLite et GD.
 3. Envoyez tout le dossier dans un sous-dossier, par exemple starkar.fr/nouveau/, et mettez
    'site' => 'https://starkar.fr/nouveau' dans config.php. Le site actuel continue de marcher.
 4. TOUTES LES PHOTOS : ouvrez https://starkar.fr/nouveau/#espace, entrez le mot de passe,
-   onglet Photos, bouton "Importer toutes les photos". Elles sont copiées dans le dossier
+   onglet Voitures, volet des photos, bouton "Importer toutes les photos". Elles sont copiées dans le dossier
    galerie/ et s'affichent aussitôt sur les fiches. À faire AVANT de supprimer l'ancien site.
 5. Envoyez une demande avec votre propre email, puis répondez depuis l'espace garage.
    Vérifiez que l'email arrive bien.
 6. Vérifiez que https://starkar.fr/nouveau/donnees/ affiche une erreur 403 (accès interdit).
    Si une liste de fichiers s'affiche, demandez à l'hébergeur de bloquer ce dossier.
-7. Quand tout est bon, remplacez l'ancien site.
+7. Quand tout est bon, remplacez l'ancien site. Dans index.html, tout en haut, remplacez
+   l'adresse yohanfont84-tech.github.io/starkar par la nouvelle (4 fois) : elle sert à Google
+   et à l'image affichée quand on partage le site.
 
 AVANT DE REMPLACER L'ANCIEN SITE
 Vérifiez la page Mentions légales : il ne doit plus rester de case "À compléter", et
