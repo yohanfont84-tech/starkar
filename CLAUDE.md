@@ -1,0 +1,21 @@
+# Projet Starkar Motor
+
+Site en français, sans framework ni étape de compilation : modifier les fichiers directement.
+
+- `index.html` : pages (`data-v="…"`, une par adresse `#…`) et styles.
+- `site.js` : tout le comportement. `srv()` détecte `api.php` ; sans lui, repli sur la base de l'aperçu Claude, puis sur un lien email.
+- `stock.js` : stock de départ, galeries, correspondance des photos (`PRO`). Les changements de Thomas passent par l'espace garage et sont appliqués par `applique()`.
+- `api.php` : serveur (SQLite dans `donnees/`, emails SMTP, photos avec GD).
+- `config.php` : secrets, ignoré par git. Modèle : `config.exemple.php`.
+
+Règles
+- Ne jamais ajouter au dépôt `config.php`, `donnees/` ni `galerie/`.
+- Voitures : photos d'origine seulement, ne jamais effacer un défaut. Plaques de tiers floutées.
+- Cardif : pas d'API branchée. Le nom reste caché aux clients sans mentions légales. Jamais de RIB, revenus ou pièce d'identité.
+- E85 : seul un boîtier homologué permet de changer la carte grise. Garder l'avertissement.
+- « Retour » ramène à la page précédente, tout en haut.
+- Texte simple. Contrôler en 1440 et 390 px de large.
+
+Reste à faire
+- Environ 480 photos à reprendre de starkar.fr (bouton d'import dans l'espace garage).
+- Mentions légales et confidentialité pointent encore vers l'ancien starkar.fr.

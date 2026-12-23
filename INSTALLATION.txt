@@ -1,0 +1,38 @@
+INSTALLER LE SITE STARKAR MOTOR
+Il faut un hébergement avec PHP 8.1 ou plus, et les extensions SQLite et GD.
+
+1. Copiez config.exemple.php sous le nom config.php, ouvrez-le et remplissez :
+   - mot_de_passe : 12 caractères minimum, pour l'espace garage
+   - site : l'adresse exacte où le site est installé
+   - smtp : les réglages de la boîte contact@starkar.fr (conseillé)
+2. Faites une sauvegarde complète du site actuel.
+3. Envoyez tout le dossier dans un sous-dossier, par exemple starkar.fr/nouveau/, et mettez
+   'site' => 'https://starkar.fr/nouveau' dans config.php. Le site actuel continue de marcher.
+4. TOUTES LES PHOTOS : ouvrez https://starkar.fr/nouveau/#espace, entrez le mot de passe,
+   onglet Photos, bouton "Importer toutes les photos". Elles sont copiées dans le dossier
+   galerie/ et s'affichent aussitôt sur les fiches. À faire AVANT de supprimer l'ancien site.
+5. Envoyez une demande avec votre propre email, puis répondez depuis l'espace garage.
+   Vérifiez que l'email arrive bien.
+6. Vérifiez que https://starkar.fr/nouveau/donnees/ affiche une erreur 403 (accès interdit).
+   Si une liste de fichiers s'affiche, demandez à l'hébergeur de bloquer ce dossier.
+7. Quand tout est bon, remplacez l'ancien site.
+
+AVANT DE REMPLACER L'ANCIEN SITE
+Ces liens pointent encore vers l'ancien site : mentions légales, confidentialité, et
+"Liste des options" sur les fiches. Il faut d'abord reprendre ces contenus.
+
+METTRE À JOUR LES VOITURES
+Tout se fait dans l'espace garage, onglet Voitures : prix, kilométrage, réservé, vendu,
+nouvelle voiture avec ses photos. stock.js ne sert plus que pour le stock de départ.
+
+PASSERELLE CARDIF
+Espace garage, onglet Cardif, Réglages Cardif : adresse de votre espace professionnel,
+email du conseiller, code partenaire. Le nom Cardif n'apparaît aux clients qu'une fois les
+mentions légales collées et la case cochée. Ne notez jamais de RIB ni de revenus sur ce site.
+
+MISE À JOUR D'UN SITE DÉJÀ INSTALLÉ
+Remplacez tout, SAUF config.php et les dossiers donnees et galerie.
+
+DONNÉES DES CLIENTS
+Demandes, inscrits, dossiers et changements de stock sont dans le dossier donnees. Sauvegardez-le, ne le publiez jamais.
+Les demandes et les dossiers Cardif sont effacés au bout de 3 ans.

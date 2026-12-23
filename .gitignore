@@ -1,0 +1,6 @@
+# Secrets et données clients : ne jamais les envoyer sur GitHub
+config.php
+donnees/*
+!donnees/.htaccess
+galerie/
+.DS_Store
