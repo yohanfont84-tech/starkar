@@ -206,7 +206,9 @@ try {
   if (!is_array($d)) refus('Demande illisible.');
 
   switch ($a) {
-    case 'ping': sortie(['ok' => 1]);
+    case 'ping': // garage : dit au site s'il peut afficher le lien de l'espace. Aucun cookie n'est créé pour un simple visiteur.
+      if (isset($_COOKIE['starkar'])) seance();
+      sortie(['ok' => 1, 'garage' => strlen($cfg['mot_de_passe']) >= 12 && hash_equals(hash('sha256', 'v1' . $cfg['mot_de_passe']), $_SESSION['ok'] ?? '')]);
 
     case 'demande':
       if (ligne($d['site'] ?? '', 50) !== '') sortie(['ok' => 1]);   // champ piège, rempli par les robots
