@@ -20,6 +20,8 @@ Règles
 - Texte simple. Contrôler en 1440 et 390 px de large.
 
 Reste à faire
+- But principal : relier **Cardiff VO** (logiciel de stock de Thomas, web.cardiff.fr, éditeur bee2link). À ne pas confondre avec Cardif, l'assureur. Une voiture entrée dans Cardiff VO doit arriver seule sur le site, photos traitées par `lumiere()` (`api.php`). L'ancien WordPress a WP All Import et recrée ses annonces automatiquement : retrouver le fichier ou l'adresse qu'il lit. Ne pas écrire la lecture du flux avant d'avoir un vrai export. Ne jamais mettre l'adresse ou les accès du flux dans le dépôt.
+- Demander à Thomas si l'onglet « Cardif » (assureur) de l'espace garage lui sert. Ne pas le retirer sans son accord.
 - Environ 480 photos à reprendre de starkar.fr (bouton d'import dans l'espace garage).
 - Mentions légales : remplacer les `<em class="man">À compléter</em>` avec les réponses de l'utilisateur, sans rien inventer. Ne pas publier sur main avant. L'hébergeur affiché est réglé dans `site.js` (`heb`).
 - L'ancien starkar.fr répond depuis o2switch (vu le 23/12/2026), même si OVH est cité : vérifier où installer.
