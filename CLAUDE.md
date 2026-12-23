@@ -5,6 +5,7 @@ Site en français, sans framework ni étape de compilation : modifier les fichie
 - `index.html` : pages (`data-v="…"`, une par adresse `#…`) et styles.
 - `site.js` : tout le comportement. `srv()` détecte `api.php` ; sans lui, repli sur la base de l'aperçu Claude, puis sur un lien email.
 - `stock.js` : stock de départ, galeries, correspondance des photos (`PRO`). Les changements de Thomas passent par l'espace garage et sont appliqués par `applique()`.
+- `photos/m/` : versions 800 px des photos de couverture (`GRAND`), pour les cartes. En recréer une si une photo de couverture change.
 - `api.php` : serveur (SQLite dans `donnees/`, emails SMTP, photos avec GD).
 - `config.php` : secrets, ignoré par git. Modèle : `config.exemple.php`.
 

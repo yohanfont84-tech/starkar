@@ -3,6 +3,8 @@ const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,$=i=>document.
 const STK=STOCK.map(([f,b,m,v,a,k,e,t,c,g,p,u,x])=>({f,b,m,v:esc(v),a,k,e,t,c,g,p,x,u,id:'v-'+u}));
 // TOUT : toutes les voitures. S : celles visibles sur le site, après les changements de Thomas
 let TOUT=[...STK];const S=[...STK],vue=(c,g)=>c.aj?c.ph[0]||'photos/logo.png':`photos/${g&&GRAND[c.f]||c.f}.jpg`;
+// Cartes : version légère (photos/m, 800 px) sur téléphone, grande photo sur grand écran. 62vw : 800 px suffisent sur un écran de téléphone très fin
+const jeu=(c,z)=>c.aj?'':` srcset="${vue(c,1).replace('photos/','photos/m/')} 800w, ${vue(c,1)} 1600w" sizes="${z}"`;
 const eur=n=>n.toLocaleString('fr-FR')+' €',km=n=>n.toLocaleString('fr-FR')+' km',gar=g=>g?g+' mois':'À préciser';
 const CATS=['Citadine','Berline et compacte','Break','SUV','Utilitaire','Sportive'];
 const mem=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify(v))}catch{return[]}};
@@ -22,7 +24,7 @@ document.addEventListener('click',e=>{const z=e.target.closest('[data-z]'),y=e.t
 $('go').addEventListener('click',()=>{$('c-sujet').value=sy.size&&[...sy].every(x=>x.startsWith('Pneus'))?'pneus':'mecanique';if(sy.size)$('c-msg').value=[...sy].join('\n');adapt()});atelier();
 // Sélection
 let charge=false,sel=mem('sm-sel');
-const card=c=>`<article class="car"><a href="#${c.id}"><img src="${vue(c,1)}" alt="${c.b} ${c.m} ${c.a}" loading="lazy">${c.et=='Réservé'?'<em class="rs">Réservé</em>':''}<div class="t"><b class="big">${c.b} ${c.m}</b><b class="big p">${eur(c.p)}</b><span>${c.a}, ${km(c.k)}, ${c.e.toLowerCase()}, boîte ${c.t.toLowerCase()}</span></div></a><button class="k" type="button" data-k="${c.id}" aria-label="Garder ${c.b} ${c.m}"></button></article>`;
+const card=(c,z)=>`<article class="car"><a href="#${c.id}"><img${jeu(c,typeof z=='string'?z:'(max-width:760px) 62vw, 500px')} src="${vue(c,1)}" alt="${c.b} ${c.m} ${c.a}" loading="lazy">${c.et=='Réservé'?'<em class="rs">Réservé</em>':''}<div class="t"><b class="big">${c.b} ${c.m}</b><b class="big p">${eur(c.p)}</b><span>${c.a}, ${km(c.k)}, ${c.e.toLowerCase()}, boîte ${c.t.toLowerCase()}</span></div></a><button class="k" type="button" data-k="${c.id}" aria-label="Garder ${c.b} ${c.m}"></button></article>`;
 function selec(){sel=sel.filter(i=>S.some(c=>c.id==i)||!charge);$('nsel').textContent=sel.length?`(${sel.length})`:'';const lab=()=>all('[data-k]').forEach(b=>{const o=sel.includes(b.dataset.k);b.textContent=o?'Gardée':'Garder';b.setAttribute('aria-pressed',o)});lab();
 const L=sel.map(i=>S.find(c=>c.id==i)).filter(Boolean);$('sel-t').textContent=L.length?'Comparez vos voitures. Les meilleures valeurs sont en or.':'Touchez « Garder » sur une voiture pour la retrouver ici et la comparer.';$('sel-go').hidden=!L.length;
 const R=[['Prix',c=>eur(c.p),c=>c.p,-1],['Année',c=>c.a,c=>c.a,1],['Kilométrage',c=>km(c.k),c=>c.k,-1],['Garantie',c=>gar(c.g),c=>c.g,1],['Puissance',c=>c.c?c.c+' ch':'Non indiquée'],['Énergie',c=>c.e],['Boîte',c=>c.t],['Type',c=>c.x]];
@@ -48,7 +50,7 @@ function vit(i){if(!V.length)return;vi=(i+V.length)%V.length;const c=V[vi].c;all
 const stop=()=>{$('pgb').classList.remove('j');$('ps').hidden=true;clearTimeout(minut)};if(calme)stop();
 $('pgb').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();if(b.dataset.i)vit(+b.dataset.i)};
 {let x=null;$('hero').addEventListener('touchstart',e=>x=e.target.closest('.pan')?null:e.touches[0].clientX,{passive:true});$('hero').addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50){stop();vit(vi+(d<0?1:-1))}})}
-const une=()=>{$('all').textContent=`Voir les ${S.length} voitures`;$('une').innerHTML=[...S.filter(c=>c.aj).slice(0,3),...UNE.map(f=>S.find(c=>c.f==f)).filter(Boolean)].map(card).join('')};une();
+const une=()=>{$('all').textContent=`Voir les ${S.length} voitures`;$('une').innerHTML=[...S.filter(c=>c.aj).slice(0,3),...UNE.map(f=>S.find(c=>c.f==f)).filter(Boolean)].map(c=>card(c,'(max-width:760px) 62vw, 760px')).join('')};une();
 $('une').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();$('une').scrollBy({left:d*$('une').firstChild.offsetWidth,behavior:calme?'auto':'smooth'})}});
 // Panneau d'accueil
 $('h-cat').innerHTML='<option value="">Tous</option>'+CATS.map(c=>`<option>${c}</option>`).join('');const marques=()=>$('h-mar').innerHTML='<option value="">Toutes</option>'+[...new Set(S.map(c=>c.b))].map(c=>`<option>${c}</option>`).join('');
@@ -237,9 +239,10 @@ z.replaceChildren(...parts,...ES.i.map(x=>el('div',{style:'padding:12px 0;border
 // ---------- Pages, retour et transition ----------
 const menu=o=>{$('nav').classList.toggle('on',o);$('mb').setAttribute('aria-expanded',o)};$('mb').onclick=()=>menu(!$('nav').classList.contains('on'));
 const tete=()=>$('hd').classList.toggle('f',scrollY>40);addEventListener('scroll',tete,{passive:true});
-history.scrollRestoration='manual';const pos={},H=[];let bk=false;$('back').onclick=()=>{bk=true;clic=false;location.hash=H.pop()||'accueil'};let cur='',suit=0;
+history.scrollRestoration='manual';const pos={},H=[];let bk=false;$('back').onclick=()=>{bk=true;clic=false;location.hash=H.pop()||'accueil'};let cur='',suit=0;const TITRES={vehicules:'Nos véhicules',selection:'Ma sélection',prestations:'Prestations',e85:'Éthanol E85','carte-grise':'Carte grise',contact:'Contact',espace:'Espace garage'};
 function affiche(h,y){const c=S.find(x=>x.id==h),s=$('s-'+h);let v=c?'fiche':h=='alerte'?(cur&&document.querySelector('[data-v]:not([hidden])')?.dataset.v)||'accueil':s?'prestations':h=='inscrits'?'espace':h;if(!document.querySelector(`[data-v="${CSS.escape(v)}"]`))v='accueil';if(c)fiche(c);if(v=='espace')espace();
 all('[data-v]').forEach(d=>d.hidden=d.dataset.v!=v);$('alerte').hidden=v=='contact'||v=='espace';$('back').hidden=v=='accueil';all('nav a').forEach(a=>a.getAttribute('href')=='#'+(c?'vehicules':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));menu(false);if(v=='accueil')vit(vi);
+document.title=(c?`${c.b} ${c.m} ${c.a} | `:TITRES[v]?TITRES[v]+' | ':'')+'Starkar Motor';const dk=$('dk');dk.dataset.s=c||v=='vehicules'||v=='selection'?'achat':v=='e85'||v=='carte-grise'?v:'mecanique';if(c)dk.dataset.c=c.id;else delete dk.dataset.c;
 if(h=='alerte')$('alerte').scrollIntoView();else if(y!=null)scrollTo(0,y);else if(s)s.scrollIntoView();else scrollTo(0,0);tete();cur=h}
 let pop=false,ys=0;addEventListener('scroll',()=>{if(!suit)ys=scrollY},{passive:true});addEventListener('popstate',()=>pop=true);document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))pop=false},true);
 let clic=false;document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){clic=true;setTimeout(()=>clic=false,400)}},true);document.addEventListener('submit',()=>{clic=true;setTimeout(()=>clic=false,400)},true);
