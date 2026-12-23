@@ -18,8 +18,8 @@ Il faut un hébergement avec PHP 8.1 ou plus, et les extensions SQLite et GD.
 7. Quand tout est bon, remplacez l'ancien site.
 
 AVANT DE REMPLACER L'ANCIEN SITE
-Ces liens pointent encore vers l'ancien site : mentions légales, confidentialité, et
-"Liste des options" sur les fiches. Il faut d'abord reprendre ces contenus.
+Deux liens pointent encore vers l'ancien site : mentions légales et confidentialité.
+Il faut d'abord reprendre ces contenus.
 
 METTRE À JOUR LES VOITURES
 Tout se fait dans l'espace garage, onglet Voitures : prix, kilométrage, réservé, vendu,
