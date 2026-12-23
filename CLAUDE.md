@@ -20,5 +20,5 @@ Règles
 
 Reste à faire
 - Environ 480 photos à reprendre de starkar.fr (bouton d'import dans l'espace garage).
-- Mentions légales et confidentialité pointent encore vers l'ancien starkar.fr.
+- Mentions légales : remplacer les `<em class="man">À compléter</em>` avec les réponses de l'utilisateur, sans rien inventer. Ne pas publier sur main avant. L'hébergeur affiché est réglé dans `site.js` (`heb`).
 - L'ancien starkar.fr répond depuis o2switch (vu le 23/12/2026), même si OVH est cité : vérifier où installer.
