@@ -51,7 +51,8 @@ const stop=()=>{$('pgb').classList.remove('j');$('ps').hidden=true;clearTimeout(
 $('pgb').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();if(b.dataset.i)vit(+b.dataset.i)};
 {let x=null;$('hero').addEventListener('touchstart',e=>x=e.target.closest('.pan')?null:e.touches[0].clientX,{passive:true});$('hero').addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50){stop();vit(vi+(d<0?1:-1))}})}
 const une=()=>{$('all').textContent=`Voir les ${S.length} voitures`;$('une').innerHTML=[...S.filter(c=>c.aj).slice(0,3),...UNE.map(f=>S.find(c=>c.f==f)).filter(Boolean)].map(c=>card(c,'(max-width:760px) 62vw, 760px')).join('')};une();
-$('une').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();$('une').scrollBy({left:d*$('une').firstChild.offsetWidth,behavior:calme?'auto':'smooth'})}});
+const uneV=d=>$('une').scrollBy({left:d*$('une').firstChild.offsetWidth,behavior:calme?'auto':'smooth'});$('une-p').onclick=()=>uneV(-1);$('une-s').onclick=()=>uneV(1);
+$('une').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();uneV(d)}});
 // Panneau d'accueil
 $('h-cat').innerHTML='<option value="">Tous</option>'+CATS.map(c=>`<option>${c}</option>`).join('');const marques=()=>$('h-mar').innerHTML='<option value="">Toutes</option>'+[...new Set(S.map(c=>c.b))].map(c=>`<option>${c}</option>`).join('');
 marques();
@@ -95,8 +96,9 @@ const P=[
 ['carte-grise','Carte grise','30 € la prestation','Starkar Motor est agréé par la Préfecture et fait votre carte grise pour 30 €, taxe d\'immatriculation en plus.',['Six documents à apporter','Liste à cocher en ligne pour ne rien oublier'],'Préparer mon dossier'],
 ['recherche','Recherche','On trouve votre modèle','Le modèle que vous voulez n\'est pas dans le parc ? Donnez vos critères et votre budget, Starkar Motor le cherche pour vous.',['Toutes marques, toutes gammes','Conseils personnalisés avant de vous décider'],'Lancer ma recherche']];
 const LIEN={vente:'vehicules',e85:'e85','carte-grise':'carte-grise'};
-const IMG={vente:['29-b','x'],mecanique:['05-d','x']};
-$('mos').innerHTML=P.map(p=>{const g=IMG[p[0]];return`<a class="${g?g[1]:''}" href="#${{vente:'vehicules',e85:'e85'}[p[0]]||p[0]}">${g?`<img src="photos/${g[0]}.jpg" alt="" loading="lazy">`:''}<b class="big">${p[1]}</b><span>${p[2]}</span></a>`}).join('');
+// Photos des cases (chacune doit exister aussi dans photos/m). x : grande case
+const IMG={vente:['29-b','x'],mecanique:['31-e','x'],pneus:['05-d',''],e85:['23-c',''],reprise:['09-p','']};
+$('mos').innerHTML=P.map(p=>{const g=IMG[p[0]];return`<a class="${g?g[1]:''}" href="#${{vente:'vehicules',e85:'e85'}[p[0]]||p[0]}">${g?`<img srcset="photos/m/${g[0]}.jpg 800w, photos/${g[0]}.jpg 1600w" sizes="(max-width:800px) 62vw, ${g[1]?'50vw':'33vw'}" src="photos/${g[0]}.jpg" alt="" loading="lazy">`:''}<b class="big">${p[1]}</b><span>${p[2]}</span></a>`}).join('');
 $('pgs').innerHTML=P.map(p=>{const l=LIEN[p[0]];return`<article class="pg" id="s-${l?'x-':''}${p[0]}"><h2>${p[1]}</h2><div><p class="lead">${p[3]}</p><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul>${p[0]=='financement'?'<p class="n">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>':''}<a class="btn" ${l?`href="#${l}"`:`href="#contact" data-s="${p[0]}"`}>${p[5]}</a></div></article>`}).join('');
 // Calcul E85. Prix moyens en France au 22 décembre 2026.
 const PX={e10:1.89,e85:.88};all('[data-cal]').forEach((d,i)=>{d.innerHTML=`<div class="q"><label>Kilomètres par an<input id="k${i}-km" inputmode="numeric" value="15000"></label><label>Litres aux 100 km<input id="k${i}-co" inputmode="decimal" value="7"></label></div><div class="r"><span>SP95</span><i><u></u></i><b></b></div><div class="r e"><span>E85</span><i><u></u></i><b></b></div><div class="big" aria-live="polite"></div><p style="font-weight:600">économisés par an sur le carburant</p><small>Estimation avec les prix moyens du 22 décembre 2026 (SP95-E10 à 1,89 €, E85 à 0,88 € le litre) et 25 % de consommation en plus à l'E85. Coût de l'intervention non compris.</small>`;
