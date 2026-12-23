@@ -3,7 +3,7 @@
 Site du garage Starkar Motor, 206 rue d'Irlande, 84100 Orange.
 
 - Site public : voitures, prestations, éthanol E85, carte grise, demandes, inscriptions.
-- Espace garage (`/#espace`) : demandes et réponses, rendez-vous, voitures, passerelle Cardif, inscrits, photos.
+- Espace garage (`/#espace`, lien visible seulement par le garage connecté) : demandes et réponses, rendez-vous, voitures, passerelle Cardif, inscrits, photos.
 
 ## Deux façons de l'afficher
 
